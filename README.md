@@ -7,7 +7,7 @@ A Web API projektek képesek útvonal választást támogatni, az úgynevezett a
 | Köny lekérdezése ID alapján | `/api/konyvek/1` |
 | Könyv részleteinek lekérdezése | `/api/konyvek/1/reszletek` |
 | Könyvek lekérdezése műfaj szerint | `/api/konyvek/fantasy` |
-| Könyvek lekérdezése megjelenési dátum alapján | `/api/konyvek/datum/2013-02-16` `/api/konyvek/datum/2013/02/16 (alternatíva)` |
+| Könyvek lekérdezése megjelenési dátum alapján | `/api/konyvek/datum/2013-02-16` & `/api/konyvek/datum/2013/02/16 (alternatíva)` |
 | Szerző ID által írt könyvek lekérdezése | `/api/szerzok/1/konyvek` |
 
 Minden végpont csak HTTP GET lekérdezéssel érhető el.
@@ -154,7 +154,7 @@ Ez a parancs létrehozza az adatbázist a megadott connectionString és a migrá
 ## Controller hozzáadása
 Jobb klikkeljen a Controller mappára majd hozzon létre a varázsló segítségével egy API Controllert Enitity Framework segítségével a *Konyv* osztályhoz *KonyekController* néven.
 
-> Töröjük ki belőle a generált a Put, Post és Delete metódusokat, mert ezekre nem lesz szükség az oktatóanyagban.
+> Törölje ki belőle a generált a Put, Post és Delete metódusokat, mert ezekre nem lesz szükség az oktatóanyagban.
 
 ## DTO osztályok hozzáadása
 Ha most futtatod az alkalmazást, és elküldi a GET-kérést a /api/konyvek/1 címre, a válasz a következőhöz hasonlóan néz ki.
@@ -318,6 +318,7 @@ Ha az `/api/konyvek/1/reszletek` URI-t kérdezed le, a válasz így fog kinézni
     "Leiras": "Az Alapítvány-sorozat Isaac Asimov eredetileg trilógiának induló sci-fi műve, amely végül hét regény ",
     "Ar": 3315,
     "Szerzo": "Isaac Asimov"
+}
 ```
 
 ## Könyvek lekérdezése műfaj szerint
@@ -420,11 +421,9 @@ A perjel elválasztót (`/api/konyvek/datum/yyyy/mm/dd`) is támogathatja, ha ho
 [Route("datum/{*megjelenesiDatum:datetime:regex(\\d{{4}}/\\d{{2}}/\\d{{2}})}")] // új
 ```
 
-Van itt egy apró, de fontos részlet. A második útvonalsablonban egy helyettesítő karakter (`*`) található a `{megjelenesiDatum}` paraméter elején:
-`{*megjelenesiDatum: ... }`
+Van itt egy apró, de fontos részlet. A második útvonalsablonban egy helyettesítő karakter (`*`) található a `{megjelenesiDatum}` paraméter elején: `{*megjelenesiDatum: ... }`
 
-Ez közli az útválasztó motorral, hogy a `{megjelenesiDatum}` megegyezik vagy lefedi az URI többi részét. Alapértelmezés szerint egy sablonparaméter egyetlen URI szegmensnek felel meg. Ebben az esetben azt szeretnénk, hogy a `{megjelenesiDatum}` több URI szegmenst fedjen le:
-`/api/konyvek/datum/1942/05/01`
+Ez közli az útválasztó motorral, hogy a `{megjelenesiDatum}` megegyezik vagy lefedi az URI többi részét. Alapértelmezés szerint egy sablonparaméter egyetlen URI szegmensnek felel meg. Ebben az esetben azt szeretnénk, hogy a `{megjelenesiDatum}` több URI szegmenst fedjen le, pl: `/api/konyvek/datum/1942/05/01`
 
 ## Összegzés
 Az attribútum-útválasztás nagyobb irányítást és rugalmasságot biztosít az API URI-végpontjai tervezésekor. Lehetővé teszi az útvonalak paramétereinek pontosabb meghatározását és validálását, így az API-k könnyebben érthetők és használhatók.
