@@ -1,0 +1,6 @@
+@hostname = http://localhost:5212
+
+GET {{hostname}}/konyvek
+Accept: application/json
+
+###
