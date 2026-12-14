@@ -81,8 +81,8 @@ Telepítsd a következő NuGet csomagokat a projekthez:
 - Microsoft.EntityFrameworkCore
 - Microsoft.EntityFrameworkCore.Tools
 - Microsoft.EntityFrameworkCore.SqlServer
-- Microsoft.VisualStudio.Web.CodeGeneration.Design
-- Pomelo.EntityFrameworkCore.MySql
+- Microsoft.EntityFrameworkCore.Design
+- MySql.EntityFrameworkCore vagy Pomelo.EntityFrameworkCore.MySql
 
 Add hozzá a *KonyvContext* osztályt a *Data* mappában:
 
@@ -101,7 +101,10 @@ namespace KonyvAPI.Data
         {
             if (!optionsBuilder.IsConfigured)
             {
-                optionsBuilder.UseMySql("server=localhost;user id=root;database=konyvek", ServerVersion.Parse("10.4.24-mariadb"));
+                // Pomelo.EntityFrameworkCore.MySql esetén:
+                //optionsBuilder.UseMySql("server=localhost;user id=root;database=konyvek", ServerVersion.Parse("10.4.24-mariadb"));
+                // MySql.EntityFrameworkCore esetén:
+                optionsBuilder.UseMySQL("server=localhost;user id=root;database=konyvek");
             }
         }
     }
